@@ -8,6 +8,10 @@
       "moby": false
     }
   },
+  // Create a per-project Docker network on the host and join it, so compose
+  // services on the same network are reachable by service name.
+  "initializeCommand": "sh .devcontainer/initialize.sh ${localWorkspaceFolderBasename}-dev",
+  "runArgs": ["--network=${localWorkspaceFolderBasename}-dev"],
   // Mount the project at the same path as on the host so Claude Code
   // conversation history (keyed by project path) is shared with the host.
   "workspaceMount": "source=${localWorkspaceFolder},target=${localWorkspaceFolder},type=bind",

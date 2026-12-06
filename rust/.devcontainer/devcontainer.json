@@ -2,7 +2,10 @@
   "build": {
     "dockerfile": "Dockerfile"
   },
-  "runArgs": [],
+  // Create a per-project Docker network on the host and join it, so compose
+  // services on the same network are reachable by service name.
+  "initializeCommand": "sh .devcontainer/initialize.sh ${localWorkspaceFolderBasename}-dev",
+  "runArgs": ["--network=${localWorkspaceFolderBasename}-dev"],
   "mounts": [
     "source=${localEnv:HOME}${localEnv:USERPROFILE}/.ssh,target=/home/vscode/.ssh,readonly,type=bind"
   ],

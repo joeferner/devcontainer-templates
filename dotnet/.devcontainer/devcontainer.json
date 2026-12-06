@@ -1,5 +1,9 @@
 {
   "image": "mcr.microsoft.com/devcontainers/dotnet:9.0",
+  // Create a per-project Docker network on the host and join it, so compose
+  // services on the same network are reachable by service name.
+  "initializeCommand": "sh .devcontainer/initialize.sh ${localWorkspaceFolderBasename}-dev",
+  "runArgs": ["--network=${localWorkspaceFolderBasename}-dev"],
   "customizations": {
     "vscode": {
       "extensions": [
